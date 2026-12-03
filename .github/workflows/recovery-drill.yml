@@ -1,0 +1,31 @@
+name: Backup restore rehearsal
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  recovery-drill:
+    name: Isolated Postgres and photo restore
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout docs
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Check documentation links
+        run: python scripts/check_docs.py
+
+      - name: Run disposable backup and restore rehearsal
+        run: python scripts/rehearse_backup_restore.py
