@@ -197,6 +197,12 @@ def rehearsal():
                     raise RuntimeError("Disposable pg_restore failed: " +
                                        result.stderr.decode(errors="replace")[:2500])
 
+            # The archive deliberately excludes role grants (--no-acl).
+            # Reprovision privileges in the replacement cluster before testing
+            # policy-based access as the nonprivileged synthetic reader.
+            query(target, "GRANT USAGE ON SCHEMA public TO recovery_reader")
+            query(target, "GRANT SELECT ON public.household_members, public.inventory_items TO recovery_reader")
+
             assert_equal(query(target, "SELECT COUNT(*) FROM public.households"), "2", "household count")
             assert_equal(query(target, "SELECT COUNT(*) FROM public.household_members"), "2", "membership count")
             assert_equal(query(target, "SELECT COUNT(*) FROM public.inventory_items"), "3", "inventory count")
