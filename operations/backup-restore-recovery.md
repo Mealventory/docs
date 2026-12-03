@@ -202,10 +202,15 @@ authorized staging rehearsal.
 
 ## Drill log
 
-- **2026-12-03**: Automated disposable rehearsal introduced in docs
-  workflow. The workflow run, measured restore time and simulated snapshot age
-  are the authoritative evidence; record those observed figures after the
-  first passing CI run. No live or user data was backed up or restored.
+- **2026-12-03 15:37 UTC**: [GitHub Actions rehearsal #47140809471](https://github.com/Mealventory/docs/actions/runs/47140809471)
+  **passed** on two isolated PostgreSQL 16 containers. Verified **2 households**,
+  **2 memberships**, **3 restored inventory rows**, and **2 matching PNG objects**
+  (SHA-256). A's reader saw **2** items, B's reader saw **1**, and cross-household
+  reads returned **0**. The write made *after* the snapshot was correctly absent.
+  Measured restore plus verification: **0.999 seconds**; measured snapshot age at
+  verification: **1.149 seconds**. These figures are only for the tiny synthetic
+  fixture and are neither a production RTO nor a guaranteed backup RPO. The run
+  used no live database, Supabase Storage access or production secrets.
 - **Remaining production validation**: an authorized operator must rehearse
   the *real* Supabase database, Auth and private Storage export into a new
   staging project. This remains separate from the automated synthetic drill.
