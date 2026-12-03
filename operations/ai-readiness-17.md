@@ -18,7 +18,7 @@ valid for OCR and Vision scans. Check them separately if live scans fail.
 
 For local setup, configure `GOOGLE_APPLICATION_CREDENTIALS` to the existing
 approved credential file (or use the setup documented in
-[AI service setup](../../ai-services/SETUP.md)). Keep secrets out of images and
+[AI service setup](https://github.com/Mealventory/ai-services/blob/main/SETUP.md)). Keep secrets out of images and
 health-check output. For deployment, configure the same path or mount the
 credential at the runtime path as a secret.
 
